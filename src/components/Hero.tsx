@@ -158,6 +158,14 @@ export default function Hero() {
               >
                 Try the reader <span className="font-jp text-sm">↓</span>
               </a>
+              <a
+                href="https://eternal-is.github.io/komadesk-desktop/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border-[3px] border-ink bg-ink text-paper px-6 py-3.5 font-disp uppercase text-lg tracking-wide shadow-hard hover:shadow-none hover:translate-x-[6px] hover:translate-y-[6px] transition-all"
+              >
+                Open Web App ↗
+              </a>
             </div>
           </Reveal>
 

@@ -254,3 +254,82 @@ input[type="range"] {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- dark mode ---------- */
+
+html.dark body {
+  background-color: #15130e;
+  color: #f2eee3;
+}
+
+html.dark .bg-paper {
+  background-color: #15130e;
+  color: #f2eee3;
+}
+
+html.dark .bg-paper-2 {
+  background-color: #211d14;
+  color: #f2eee3;
+}
+
+html.dark .text-ink {
+  color: #f2eee3;
+}
+
+html.dark .text-ink\/80 {
+  color: rgba(242, 238, 227, 0.8);
+}
+
+html.dark .text-ink\/70 {
+  color: rgba(242, 238, 227, 0.7);
+}
+
+html.dark .text-ink\/60 {
+  color: rgba(242, 238, 227, 0.6);
+}
+
+html.dark .border-ink {
+  border-color: rgba(242, 238, 227, 0.45);
+}
+
+html.dark .divide-ink > :not(:last-child) {
+  border-color: rgba(242, 238, 227, 0.35);
+}
+
+html.dark .text-outline-ink {
+  -webkit-text-stroke: 2px #f2eee3;
+}
+
+html.dark .halftone {
+  background-image: radial-gradient(rgba(242, 238, 227, 0.25) 1px, transparent 1.6px);
+}
+
+html.dark .speedlines {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg 4.5deg,
+    rgba(242, 238, 227, 0.06) 4.5deg 5.6deg
+  );
+}
+
+html.dark .bg-night .text-paper,
+html.dark .bg-night.text-paper,
+html.dark .bg-ink.text-paper {
+  color: #f2eee3;
+}
+
+html.dark .bg-night .bg-ink {
+  background-color: #0e0c08;
+}
+
+html.dark .shadow-hard {
+  box-shadow: 6px 6px 0 0 #000000;
+}
+
+html.dark .shadow-hard-sm {
+  box-shadow: 3px 3px 0 0 #000000;
+}
+
+html.dark .shadow-hard-lg {
+  box-shadow: 10px 10px 0 0 #000000;
+}

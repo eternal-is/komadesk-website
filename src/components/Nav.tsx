@@ -15,6 +15,31 @@ export default function Nav() {
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [dark, setDark] = useState(() => {
+    try {
+      const saved = localStorage.getItem("kd_theme");
+      if (saved === "dark") {
+        document.documentElement.classList.add("dark");
+        return true;
+      }
+    } catch {
+      // ignore
+    }
+    return false;
+  });
+
+  const toggleDark = () => {
+    setDark((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle("dark", next);
+      try {
+        localStorage.setItem("kd_theme", next ? "dark" : "light");
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -67,9 +92,35 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
+          <a
+            href="https://eternal-is.github.io/komadesk-desktop/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-1 border-2 border-ink bg-verm text-paper px-3 py-1.5 text-xs font-disp uppercase tracking-wider shadow-hard-sm hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all"
+          >
+            Web App ↗
+          </a>
         </nav>
 
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleDark}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            title={dark ? "Light mode" : "Dark mode"}
+            className="inline-grid place-items-center border-2 border-ink bg-paper w-10 h-10 shadow-hard-sm hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all"
+          >
+            {dark ? (
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
+          </button>
           <button
             type="button"
             onClick={openPalette}
@@ -135,6 +186,15 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
+          <a
+            href="https://eternal-is.github.io/komadesk-desktop/"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="col-span-2 border-2 border-ink px-3 py-2.5 text-sm font-disp uppercase bg-verm text-paper text-center"
+          >
+            Launch Web App 3.0 ↗
+          </a>
         </nav>
       </div>
     </header>

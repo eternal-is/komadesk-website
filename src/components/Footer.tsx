@@ -6,8 +6,9 @@ const COLS = [
     h: "Project",
     links: [
       { l: "Repository", href: "https://github.com/eternal-is/komadesk-desktop" },
-      { l: "Desktop README", href: "https://github.com/eternal-is/komadesk-desktop/blob/main/desktop/README.md" },
-      { l: "Releases", href: "https://github.com/eternal-is/komadesk-desktop/releases" },
+      { l: "Web App (Live)", href: "https://eternal-is.github.io/komadesk-desktop/" },
+      { l: "Releases (v3.0)", href: "https://github.com/eternal-is/komadesk-desktop/releases/tag/v3.0.0" },
+      { l: "KomaDesk Alpha", href: "https://github.com/eternal-is/komadesk-alpha" },
       { l: "Issues", href: "https://github.com/eternal-is/komadesk-desktop/issues" },
     ],
   },
