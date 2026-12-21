@@ -194,7 +194,7 @@ export const STACK = [
   {
     name: "eframe / egui",
     tag: "IMMEDIATE-MODE UI",
-    desc: "A real native window on Windows, macOS and Linux. No webview, no Electron, no browser engine — pixels drawn straight to the frame at a steady 60 fps.",
+    desc: "A real native window on Windows. No webview, no Electron, no browser engine — pixels drawn straight to the frame at a steady 60 fps.",
   },
   {
     name: "Tokio",
@@ -225,33 +225,14 @@ export const INSTALL: Record<string, { label: string; jp: string; lines: { cmd: 
     jp: "ウィンドウズ",
     lines: [
       { cmd: "cargo run --release --manifest-path Cargo.toml -p komadesk-desktop", note: "run straight from source (rustup.rs first)" },
-      { cmd: ".\\desktop\\build-release.ps1", note: "build a standalone binary" },
+      { cmd: ".\\desktop\\build-release.ps1", note: "build a standalone Windows .exe" },
       { cmd: ".\\target\\release\\komadesk.exe", note: "launch it" },
-    ],
-  },
-  macos: {
-    label: "macOS",
-    jp: "マック",
-    lines: [
-      { cmd: "./desktop/run-dev.sh --release", note: "run in place" },
-      { cmd: "./desktop/build-release.sh", note: "build a standalone binary" },
-      { cmd: "./target/release/komadesk", note: "launch it" },
-    ],
-  },
-  linux: {
-    label: "Linux",
-    jp: "リナックス",
-    lines: [
-      { cmd: "sudo apt-get install -y pkg-config build-essential libx11-dev libxcursor-dev libxrandr-dev libxi-dev libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libgl1-mesa-dev libegl1-mesa-dev", note: "X11 / OpenGL dev packages (Debian / Ubuntu)" },
-      { cmd: "./desktop/run-dev.sh --release", note: "run in place" },
     ],
   },
 };
 
 export const DATA_PATHS = [
   { os: "Windows", glyph: "⊞", path: "%APPDATA%\\KomaDesk\\data\\komadesk.db" },
-  { os: "macOS", glyph: "", path: "~/Library/Application Support/io.KomaDesk.KomaDesk/komadesk.db" },
-  { os: "Linux", glyph: "🐧", path: "~/.local/share/komadesk/komadesk.db" },
 ];
 
 export const TICKER_ITEMS = [

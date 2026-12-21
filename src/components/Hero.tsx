@@ -13,7 +13,7 @@ function MockWindow() {
         <span className="ml-3 font-jp text-[11px] tracking-[0.25em] text-paper/80 truncate">
           komadesk — library · 8 titles · 3 sources
         </span>
-        <span className="ml-auto font-jp text-[10px] text-verm tracking-widest">v0.4</span>
+        <span className="ml-auto font-jp text-[10px] text-verm tracking-widest">v3.0</span>
       </div>
 
       <div className="grid grid-cols-[92px_1fr] sm:grid-cols-[120px_1fr]">

@@ -1,13 +1,8 @@
-import { useState } from "react";
-import { cn } from "../utils/cn";
 import { INSTALL } from "../data";
 import { CopyBtn, Reveal, SectionHead } from "./ui";
 
-const OS_KEYS = Object.keys(INSTALL);
-
 export default function Install() {
-  const [os, setOs] = useState("windows");
-  const spec = INSTALL[os];
+  const spec = INSTALL.windows;
 
   return (
     <section id="install" className="relative bg-night text-paper py-20 md:py-28 overflow-hidden">
@@ -24,29 +19,20 @@ export default function Install() {
               Install in <span className="text-verm">three lines.</span>
             </>
           }
-          sub="Rust installed? Then you are two commands from reading. One repository, one cargo manifest, executables for every desktop — built on demand by GitHub Actions."
+          sub="Rust installed? Then you are two commands from reading on Windows. One repository, one cargo manifest, a native Windows executable — or launch KomaDesk 3.0 right in your browser."
         />
 
         <div className="grid lg:grid-cols-[1.15fr_1fr] gap-8 items-start">
           <Reveal>
             <div className="border-[3px] border-paper/70 bg-night-2 shadow-hard-paper">
-              {/* OS tabs */}
-              <div className="grid grid-cols-3 border-b-[3px] border-paper/70">
-                {OS_KEYS.map((k) => (
-                  <button
-                    key={k}
-                    onClick={() => setOs(k)}
-                    className={cn(
-                      "px-3 py-3 text-sm font-disp uppercase tracking-wide transition-colors border-r-[3px] border-paper/70 last:border-r-0",
-                      os === k ? "bg-verm text-paper" : "text-paper/55 hover:bg-paper/10 hover:text-paper"
-                    )}
-                  >
-                    {INSTALL[k].label}
-                    <span className="block font-jp text-[9px] font-normal opacity-70 tracking-[0.3em]">
-                      {INSTALL[k].jp}
-                    </span>
-                  </button>
-                ))}
+              {/* OS header */}
+              <div className="border-b-[3px] border-paper/70 bg-verm text-paper px-4 py-3 flex items-center justify-between">
+                <span className="text-sm font-disp uppercase tracking-wide">
+                  {INSTALL.windows.label}
+                </span>
+                <span className="font-jp text-[10px] tracking-[0.3em] opacity-80">
+                  {INSTALL.windows.jp} · WIN64
+                </span>
               </div>
 
               <div className="p-5 sm:p-6 space-y-5">
@@ -88,25 +74,34 @@ export default function Install() {
           <div className="space-y-5">
             <Reveal delay={100} dir="right">
               <div className="border-[3px] border-paper/70 bg-verm text-paper p-6 shadow-hard-paper">
-                <p className="font-jp text-[10px] tracking-[0.35em] text-paper/80">RELEASE BUILDS · リリース</p>
+                <p className="font-jp text-[10px] tracking-[0.35em] text-paper/80">RELEASE v3.0 · リリース</p>
                 <h3 className="mt-2 font-disp uppercase text-3xl leading-none">
-                  Windows · macOS<br />· Linux
+                  Windows Desktop<br />& Web App 3.0
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-paper/85">
-                  A GitHub Actions workflow builds all three executables on demand — tag a release and collect the
-                  binaries, no local toolchain required.
+                  Download the Windows release or launch the new KomaDesk 3.0 browser edition with Trending charts — zero backend, local storage, instant reading.
                 </p>
-                <a
-                  href="https://github.com/eternal-is/komadesk-desktop/releases"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-3 bg-ink text-paper border-[3px] border-paper px-5 py-3 font-disp uppercase tracking-wide shadow-hard-paper hover:shadow-none hover:translate-x-[5px] hover:translate-y-[5px] transition-all"
-                >
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-                    <path d="M8 1.5v9M4.5 7 8 10.5 11.5 7M2.5 13.5h11" stroke="currentColor" strokeWidth="2.2" />
-                  </svg>
-                  Download v0.4
-                </a>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a
+                    href="https://github.com/eternal-is/komadesk-desktop/releases/tag/v3.0.0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 bg-ink text-paper border-[3px] border-paper px-5 py-3 font-disp uppercase tracking-wide shadow-hard-paper hover:shadow-none hover:translate-x-[5px] hover:translate-y-[5px] transition-all"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+                      <path d="M8 1.5v9M4.5 7 8 10.5 11.5 7M2.5 13.5h11" stroke="currentColor" strokeWidth="2.2" />
+                    </svg>
+                    Release v3.0
+                  </a>
+                  <a
+                    href="https://eternal-is.github.io/komadesk-desktop/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-paper text-ink border-[3px] border-ink px-5 py-3 font-disp uppercase tracking-wide shadow-hard hover:shadow-none hover:translate-x-[5px] hover:translate-y-[5px] transition-all"
+                  >
+                    Launch Web App 3.0 ↗
+                  </a>
+                </div>
               </div>
             </Reveal>
 
@@ -134,8 +129,8 @@ export default function Install() {
               <div className="border-2 border-dashed border-paper/30 p-4 flex items-center gap-3">
                 <span className="font-jp text-verm text-xl">※</span>
                 <p className="font-jp text-[11px] leading-relaxed text-paper/55">
-                  The repo also keeps the original Next.js + PostgreSQL web edition under <code className="text-verm">src/</code> —
-                  the native app in <code className="text-verm">desktop/</code> is the recommended build for your laptop.
+                  The repo also includes the new <code className="text-verm">KomaDesk 3.0</code> Vite + React web edition under <code className="text-verm">src/</code> —
+                  and the native Windows app under <code className="text-verm">desktop/</code>.
                 </p>
               </div>
             </Reveal>

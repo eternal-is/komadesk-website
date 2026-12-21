@@ -28,7 +28,8 @@ const ACTIONS: Action[] = [
   { id: "g-data", label: "Go to → Your data", jp: "データ", group: "Jump", run: () => scroll("data") },
   { id: "g-install", label: "Go to → Install", jp: "導入", group: "Jump", run: () => scroll("install") },
   { id: "repo", label: "Open GitHub repository ↗", jp: "github", group: "Links", run: () => window.open("https://github.com/eternal-is/komadesk-desktop", "_blank", "noopener,noreferrer") },
-  { id: "releases", label: "Open releases ↗", jp: "リリース", group: "Links", run: () => window.open("https://github.com/eternal-is/komadesk-desktop/releases", "_blank", "noopener,noreferrer") },
+  { id: "releases", label: "Open v3.0 release ↗", jp: "リリース", group: "Links", run: () => window.open("https://github.com/eternal-is/komadesk-desktop/releases/tag/v3.0.0", "_blank", "noopener,noreferrer") },
+  { id: "webapp", label: "Launch KomaDesk 3.0 Web App ↗", jp: "ウェブ版", group: "Links", run: () => window.open("https://eternal-is.github.io/komadesk-desktop/", "_blank", "noopener,noreferrer") },
   ...MANGA.map((m) => ({
     id: `manga-${m.id}`,
     label: `${m.title} (${m.source} · ${m.cats.join(", ")})`,

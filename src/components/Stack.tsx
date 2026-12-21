@@ -100,7 +100,7 @@ function TypeTerm() {
         )}
       </div>
       <div className="border-t-[3px] border-paper/25 px-4 py-2.5 flex flex-wrap gap-2">
-        {["--smoke-test", "no browser", "no node", "no docker", "CI: win / macos / linux"].map((t) => (
+        {["--smoke-test", "no browser", "no node", "no docker", "Windows native"].map((t) => (
           <span key={t} className="font-jp text-[9px] tracking-[0.2em] uppercase border border-paper/30 px-2 py-1 text-paper/60">
             {t}
           </span>
